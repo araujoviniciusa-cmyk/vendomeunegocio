@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VendoMeuNegócio — Marketplace de Compra e Venda de Empresas</title>
+  <meta name="description" content="Anuncie sua empresa e encontre compradores qualificados. O marketplace líder em compra e venda de negócios no Brasil.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --gold: #C9A84C;
+      --dark: #1A1A18;
+      --cream: #F7F4EE;
+      --text: #3A3A36;
+      --muted: #7A7A72;
+      --white: #ffffff;
+      --border: #ECEAE3;
+    }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); }
+
+    /* ── NAVBAR ── */
+    nav {
+      background: var(--dark);
+      padding: 0 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo { font-family: 'Playfair Display', serif; color: #fff; font-size: 1.4rem; text-decoration: none; }
+    .logo em { color: var(--gold); font-style: normal; }
+    .logo .domain { font-family: 'DM Sans', sans-serif; font-size: 0.62rem; color: rgba(255,255,255,0.3); letter-spacing: 0.08em; display: block; margin-top: -3px; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta { background: var(--gold); color: var(--dark); padding: 0.5rem 1.25rem; border-radius: 4px; font-size: 0.875rem; font-weight: 500; text-decoration: none; transition: opacity 0.2s; }
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--dark);
+      padding: 5rem 4rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .hero-tag { display: inline-block; border: 1px solid rgba(201,168,76,0.3); color: var(--gold); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.35rem 0.9rem; border-radius: 2px; margin-bottom: 1.5rem; }
+    .hero h1 { font-family: 'Playfair Display', serif; color: #fff; font-size: 2.8rem; line-height: 1.2; margin-bottom: 1.5rem; }
+    .hero h1 em { color: var(--gold); font-style: normal; }
+    .hero p { color: rgba(255,255,255,0.5); font-size: 1rem; line-height: 1.8; max-width: 440px; margin-bottom: 2.5rem; font-weight: 300; }
+    .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+    .btn-gold { background: var(--gold); color: var(--dark); padding: 0.875rem 2rem; border-radius: 4px; font-size: 0.9rem; font-weight: 500; text-decoration: none; border: none; cursor: pointer; transition: opacity 0.2s; font-family: 'DM Sans', sans-serif; }
+    .btn-ghost { color: rgba(255,255,255,0.65); font-size: 0.9rem; text-decoration: none; background: none; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: color 0.2s; }
+    .btn-ghost:hover { color: #fff; }
+    .hero-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(201,168,76,0.15); border-radius: 12px; padding: 2rem; }
+    .hero-card-label { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 1.25rem; }
+    .hero-card-inner { background: rgba(255,255,255,0.05); border-radius: 8px; padding: 1.25rem; margin-bottom: 1rem; }
+    .hero-card-sector { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem; }
+    .hero-card-title { font-family: 'Playfair Display', serif; color: #fff; font-size: 1rem; margin-bottom: 0.4rem; }
+    .hero-card-loc { color: rgba(255,255,255,0.35); font-size: 0.78rem; margin-bottom: 1rem; }
+    .hero-card-nums { display: flex; justify-content: space-between; }
+    .hero-card-num { font-family: 'Playfair Display', serif; color: #fff; font-size: 1.25rem; font-weight: 700; }
+    .hero-card-num-label { font-size: 0.68rem; color: rgba(255,255,255,0.3); }
+    .hero-card-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .hero-stat { background: rgba(255,255,255,0.04); border-radius: 6px; padding: 0.75rem; text-align: center; }
+    .hero-stat-num { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.05rem; }
+    .hero-stat-label { font-size: 0.68rem; color: rgba(255,255,255,0.3); margin-top: 0.15rem; }
+
+    /* ── STATS BAR ── */
+    .stats-bar { background: var(--gold); display: flex; }
+    .stat-item { flex: 1; text-align: center; border-right: 1px solid rgba(26,26,24,0.15); padding: 1.5rem 1rem; }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 1.75rem; font-weight: 700; color: var(--dark); }
+    .stat-label { font-size: 0.72rem; color: rgba(26,26,24,0.55); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 0.2rem; }
+
+    /* ── SEARCH ── */
+    .search-section { background: var(--white); padding: 2.5rem 4rem; border-bottom: 1px solid var(--border); }
+    .search-bar { display: flex; border: 1.5px solid #DDDAD0; border-radius: 6px; overflow: hidden; max-width: 860px; margin: 0 auto; }
+    .search-field { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0.75rem 1.25rem; border-right: 1px solid #DDDAD0; }
+    .search-field:last-of-type { border-right: none; }
+    .search-field label { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.2rem; }
+    .search-field input,
+    .search-field select { border: none; outline: none; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--text); background: transparent; }
+    .search-btn { background: var(--dark); color: #fff; border: none; padding: 0 2rem; font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 500; cursor: pointer; white-space: nowrap; transition: background 0.2s; }
+    .search-btn:hover { background: #2c2c28; }
+    .filter-tags { display: flex; gap: 0.5rem; margin-top: 1.25rem; justify-content: center; flex-wrap: wrap; }
+    .ftag { border: 1px solid #DDDAD0; border-radius: 100px; padding: 0.3rem 0.9rem; font-size: 0.78rem; color: var(--muted); cursor: pointer; background: transparent; transition: all 0.2s; font-family: 'DM Sans', sans-serif; }
+    .ftag:hover, .ftag.active { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.06); }
+
+    /* ── LISTINGS ── */
+    .listings-section { padding: 3.5rem 4rem; background: var(--white); }
+    .section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: 1.75rem; color: var(--dark); }
+    .section-sub { color: var(--muted); font-size: 0.875rem; margin-top: 0.3rem; }
+    .section-link { color: var(--gold); font-size: 0.875rem; text-decoration: none; }
+    .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; transition: box-shadow 0.25s, transform 0.2s; cursor: pointer; }
+    .card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.09); transform: translateY(-3px); }
+    .card-thumb { width: 100%; height: 155px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; }
+    .card-top { position: relative; }
+    .card-badge { position: absolute; top: 12px; left: 12px; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 3px; background: rgba(26,26,24,0.75); color: #fff; }
+    .card-badge.gold { background: var(--gold); color: var(--dark); }
+    .card-body { padding: 1.25rem; }
+    .card-sector { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 0.35rem; }
+    .card-title { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--dark); line-height: 1.35; margin-bottom: 0.5rem; }
+    .card-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 1rem; border-top: 1px solid var(--border); }
+    .card-price { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--dark); }
+    .card-price small { font-family: 'DM Sans', sans-serif; font-size: 0.68rem; color: var(--muted); display: block; font-weight: 400; }
+    .card-loc { font-size: 0.75rem; color: var(--muted); }
+
+    /* ── HOW IT WORKS ── */
+    .how-section { background: var(--dark); padding: 4.5rem 4rem; }
+    .how-title { font-family: 'Playfair Display', serif; font-size: 1.75rem; color: #fff; text-align: center; }
+    .how-sub { color: rgba(255,255,255,0.35); font-size: 0.875rem; text-align: center; margin-top: 0.4rem; margin-bottom: 3rem; }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+    .step { text-align: center; }
+    .step-num { font-family: 'Playfair Display', serif; font-size: 3rem; color: rgba(201,168,76,0.18); line-height: 1; margin-bottom: 1rem; }
+    .step h3 { color: #fff; font-size: 0.9rem; font-weight: 500; margin-bottom: 0.5rem; }
+    .step p { color: rgba(255,255,255,0.38); font-size: 0.8rem; line-height: 1.7; }
+
+    /* ── CTA ── */
+    .cta-section { background: var(--gold); padding: 4.5rem 4rem; text-align: center; }
+    .cta-section h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--dark); margin-bottom: 1rem; }
+    .cta-section p { color: rgba(26,26,24,0.6); font-size: 1rem; max-width: 460px; margin: 0 auto 2rem; line-height: 1.7; }
+    .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-dark { background: var(--dark); color: #fff; padding: 0.875rem 2rem; border-radius: 4px; font-size: 0.9rem; font-weight: 500; text-decoration: none; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: opacity 0.2s; }
+    .btn-dark:hover { opacity: 0.85; }
+    .btn-outline { border: 1.5px solid rgba(26,26,24,0.35); color: var(--dark); padding: 0.875rem 2rem; border-radius: 4px; font-size: 0.9rem; background: transparent; cursor: pointer; font-family: 'DM Sans', sans-serif; text-decoration: none; transition: background 0.2s; }
+    .btn-outline:hover { background: rgba(26,26,24,0.07); }
+
+    /* ── FOOTER ── */
+    footer { background: #111110; padding: 3.5rem 4rem; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; }
+    .footer-logo { font-family: 'Playfair Display', serif; color: #fff; font-size: 1.3rem; }
+    .footer-logo em { color: var(--gold); font-style: normal; }
+    .footer-logo .domain { font-family: 'DM Sans', sans-serif; font-size: 0.62rem; color: rgba(255,255,255,0.25); letter-spacing: 0.1em; display: block; margin-top: 2px; }
+    .footer-brand p { color: rgba(255,255,255,0.32); font-size: 0.82rem; line-height: 1.75; margin-top: 1rem; max-width: 230px; }
+    .footer-col h4 { color: rgba(255,255,255,0.45); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem; }
+    .footer-col a { display: block; color: rgba(255,255,255,0.38); font-size: 0.82rem; text-decoration: none; margin-bottom: 0.5rem; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--gold); }
+    .footer-bottom { background: #0d0d0c; padding: 1.1rem 4rem; display: flex; justify-content: space-between; }
+    .footer-bottom p { color: rgba(255,255,255,0.18); font-size: 0.75rem; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="index.html" class="logo">
+      VendoMeu<em>Negócio</em>
+      <span class="domain">vendomeunegocio.com</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#">Anúncios</a></li>
+      <li><a href="#">Setores</a></li>
+      <li><a href="#">Como funciona</a></li>
+      <li><a href="#">Avaliação</a></li>
+      <li><a href="#">Blog</a></li>
+    </ul>
+    <a href="anunciar.html" class="nav-cta">Anunciar empresa</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <span class="hero-tag">Marketplace M&A · Brasil</span>
+      <h1>Encontre o comprador <em>certo</em> para o seu negócio</h1>
+      <p>A plataforma especializada em compra e venda de empresas. Conectamos vendedores sérios a compradores qualificados com discrição e segurança.</p>
+      <div class="hero-actions">
+        <a href="anunciar.html" class="btn-gold">Anunciar minha empresa</a>
+        <a href="#como-funciona" class="btn-ghost">Ver como funciona →</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <p class="hero-card-label">Anúncio em destaque</p>
+      <div class="hero-card-inner">
+        <div class="hero-card-sector">Tecnologia · SaaS</div>
+        <div class="hero-card-title">Plataforma de gestão para clínicas</div>
+        <div class="hero-card-loc">São Paulo, SP · 4 anos de operação</div>
+        <div class="hero-card-nums">
+          <div>
+            <div class="hero-card-num">R$ 3,2M</div>
+            <div class="hero-card-num-label">Valor pedido</div>
+          </div>
+          <div style="text-align:right">
+            <div style="color:#fff; font-size:0.95rem; font-weight:500;">R$ 840k</div>
+            <div class="hero-card-num-label">Receita anual</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">94%</div>
+          <div class="hero-stat-label">Margem líquida</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">1.240</div>
+          <div class="hero-stat-label">Clientes ativos</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-num">1.840+</div>
+      <div class="stat-label">Empresas anunciadas</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">R$ 4,7B</div>
+      <div class="stat-label">Volume transacionado</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">680+</div>
+      <div class="stat-label">Negócios fechados</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">42 dias</div>
+      <div class="stat-label">Tempo médio de venda</div>
+    </div>
+  </div>
+
+  <!-- BUSCA -->
+  <div class="search-section">
+    <div class="search-bar">
+      <div class="search-field" style="flex:2">
+        <label for="busca">Setor ou palavra-chave</label>
+        <input id="busca" type="text" placeholder="Ex: tecnologia, restaurante, e-commerce...">
+      </div>
+      <div class="search-field">
+        <label for="estado">Estado</label>
+        <select id="estado">
+          <option>Todos os estados</option>
+          <option>São Paulo</option>
+          <option>Rio de Janeiro</option>
+          <option>Minas Gerais</option>
+          <option>Paraná</option>
+          <option>Rio Grande do Sul</option>
+          <option>Bahia</option>
+          <option>Pernambuco</option>
+        </select>
+      </div>
+      <div class="search-field">
+        <label for="valor">Valor até</label>
+        <select id="valor">
+          <option>Qualquer valor</option>
+          <option>Até R$ 500k</option>
+          <option>Até R$ 2M</option>
+          <option>Até R$ 10M</option>
+          <option>Acima de R$ 10M</option>
+        </select>
+      </div>
+      <button class="search-btn">Buscar empresas</button>
+    </div>
+    <div class="filter-tags">
+      <button class="ftag active" onclick="setFilter(this)">Todos</button>
+      <button class="ftag" onclick="setFilter(this)">Tecnologia</button>
+      <button class="ftag" onclick="setFilter(this)">Varejo</button>
+      <button class="ftag" onclick="setFilter(this)">Alimentação</button>
+      <button class="ftag" onclick="setFilter(this)">Saúde</button>
+      <button class="ftag" onclick="setFilter(this)">Indústria</button>
+      <button class="ftag" onclick="setFilter(this)">Serviços</button>
+      <button class="ftag" onclick="setFilter(this)">Franquias</button>
+      <button class="ftag" onclick="setFilter(this)">Imóveis</button>
+    </div>
+  </div>
+
+  <!-- ANÚNCIOS -->
+  <section class="listings-section">
+    <div class="section-header">
+      <div>
+        <div class="section-title">Empresas em destaque</div>
+        <div class="section-sub">Oportunidades verificadas e com documentação em ordem</div>
+      </div>
+      <a href="#" class="section-link">Ver todos os anúncios →</a>
+    </div>
+    <div class="cards-grid">
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-thumb" style="background:linear-gradient(135deg,#1A2535,#0D3349)">🏥</div>
+          <span class="card-badge gold">Destaque</span>
+        </div>
+        <div class="card-body">
+          <div class="card-sector">Saúde · SaaS</div>
+          <div class="card-title">Plataforma de telemedicina em expansão</div>
+          <div class="card-desc">Software B2B para clínicas com 3.800 usuários ativos. MRR crescendo 12% ao mês.</div>
+          <div class="card-footer">
+            <div class="card-price">R$ 8,5M <small>Valor pedido</small></div>
+            <div class="card-loc">📍 São Paulo, SP</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-thumb" style="background:linear-gradient(135deg,#2A1A10,#4A2E0D)">☕</div>
+          <span class="card-badge">Oportunidade</span>
+        </div>
+        <div class="card-body">
+          <div class="card-sector">Alimentação · Varejo</div>
+          <div class="card-title">Rede de cafeterias artesanais — 7 unidades</div>
+          <div class="card-desc">Marca consolidada com 12 anos de mercado, operação padronizada e equipe treinada.</div>
+          <div class="card-footer">
+            <div class="card-price">R$ 2,1M <small>Valor pedido</small></div>
+            <div class="card-loc">📍 Curitiba, PR</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-thumb" style="background:linear-gradient(135deg,#0F2A1A,#1A4D2E)">🏭</div>
+          <span class="card-badge">Novo</span>
+        </div>
+        <div class="card-body">
+          <div class="card-sector">Indústria · Manufatura</div>
+          <div class="card-title">Fabricante de embalagens sustentáveis</div>
+          <div class="card-desc">Indústria certificada com contratos de longo prazo com grandes varejistas. Fat. R$ 4,2M/ano.</div>
+          <div class="card-footer">
+            <div class="card-price">R$ 12M <small>Valor pedido</small></div>
+            <div class="card-loc">📍 Campinas, SP</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-thumb" style="background:linear-gradient(135deg,#1A1035,#2D1A5C)">🛒</div>
+          <span class="card-badge gold">Destaque</span>
+        </div>
+        <div class="card-body">
+          <div class="card-sector">E-commerce · Moda</div>
+          <div class="card-title">Loja online de moda feminina — R$ 6M/ano</div>
+          <div class="card-desc">Operação 100% digital com 180k clientes, logística própria e margem de 38%.</div>
+          <div class="card-footer">
+            <div class="card-price">R$ 5,8M <small>Valor pedido</small></div>
+            <div class="card-loc">📍 Belo Horizonte, MG</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-thumb" style="background:linear-gradient(135deg,#1A1208,#3D2C0F)">🎓</div>
+          <span class="card-badge">Em negociação</span>
+        </div>
+        <div class="card-body">
+          <div class="card-sector">Educação · EdTech</div>
+          <div class="card-title">Escola de idiomas com plataforma digital</div>
+          <div class="card-desc">5 unidades físicas + EAD com 2.200 alunos ativos. Receita recorrente garantida.</div>
+          <div class="card-footer">
+            <div class="card-price">R$ 3,4M <small>Valor pedido</small></div>
+            <div class="card-loc">📍 Porto Alegre, RS</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-thumb" style="background:linear-gradient(135deg,#0A1E2A,#103448)">🔧</div>
+          <span class="card-badge">Novo</span>
+        </div>
+        <div class="card-body">
+          <div class="card-sector">Tecnologia · B2B</div>
+          <div class="card-title">Software ERP para construtoras</div>
+          <div class="card-desc">Sistema proprietário com 140 clientes pagantes e churn de apenas 2% ao ano.</div>
+          <div class="card-footer">
+            <div class="card-price">R$ 6,2M <small>Valor pedido</small></div>
+            <div class="card-loc">📍 Recife, PE</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section class="how-section" id="como-funciona">
+    <div class="how-title">Como funciona a venda</div>
+    <div class="how-sub">Da publicação à assinatura em poucas etapas</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Cadastre seu negócio</h3>
+        <p>Preencha o formulário com informações financeiras e operacionais. Seus dados ficam protegidos por NDA digital.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Avaliação e publicação</h3>
+        <p>Nossa equipe valida as informações e publica o anúncio com visibilidade máxima para compradores qualificados.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Receba propostas</h3>
+        <p>Compradores interessados enviam propostas diretamente. Você controla com quem falar e em que condições.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h3>Feche o negócio</h3>
+        <p>Suporte jurídico e financeiro para due diligence, contrato e transferência de titularidade.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <h2>Pronto para vender sua empresa?</h2>
+    <p>Mais de 680 transações concluídas. Anuncie hoje e receba suas primeiras propostas em até 7 dias.</p>
+    <div class="cta-btns">
+      <a href="anunciar.html" class="btn-dark">Anunciar agora — é gratuito</a>
+      <a href="#" class="btn-outline">Avaliar minha empresa →</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">
+      <div class="footer-logo">VendoMeu<em>Negócio</em><span class="domain">vendomeunegocio.com</span></div>
+      <p>O marketplace líder em compra e venda de empresas no Brasil. Transparência, discrição e segurança em cada transação.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Para vendedores</h4>
+      <a href="#">Anunciar empresa</a>
+      <a href="#">Como precificar</a>
+      <a href="#">Documentação</a>
+      <a href="#">Suporte jurídico</a>
+    </div>
+    <div class="footer-col">
+      <h4>Para compradores</h4>
+      <a href="#">Buscar empresas</a>
+      <a href="#">Due diligence</a>
+      <a href="#">Financiamento</a>
+      <a href="#">Alertas de busca</a>
+    </div>
+    <div class="footer-col">
+      <h4>Empresa</h4>
+      <a href="#">Sobre nós</a>
+      <a href="#">Blog M&A</a>
+      <a href="#">Imprensa</a>
+      <a href="#">Contato</a>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    <p>© 2025 VendoMeuNegócio · vendomeunegocio.com</p>
+    <p>Política de privacidade · Termos de uso</p>
+  </div>
+
+  <script>
+    function setFilter(btn) {
+      document.querySelectorAll('.ftag').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
